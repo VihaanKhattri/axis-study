@@ -1,0 +1,6 @@
+{
+  "name": "Axis",
+  "description": "An AI-powered study companion that builds smart timetables, notes, flashcards, mind maps, and tutors you 24/7.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

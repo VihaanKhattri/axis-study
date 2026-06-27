@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Axis — Personalised AI Study Companion</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+  <!-- CONFIG HELPER BANNER -->
+  <div id="config-banner" class="config-helper-banner" style="display: none;">
+    <span><strong>🛠️ Developer Mode:</strong> Running with offline Local Storage fallback. To persist data in the cloud, configure Supabase credentials in <code>app.js</code>!</span>
+    <button onclick="dismissBanner()" style="background: none; border: none; color: inherit; cursor: pointer; text-decoration: underline; font-weight: 600;">Dismiss</button>
+  </div>
+
+  <nav>
+    <a href="#" class="logo-link" onclick="showPage('home')">ax<span>i</span>s</a>
+    <ul class="nav-links">
+      <li><a href="#" id="nav-home" class="active" onclick="showPage('home')">Home</a></li>
+      <li><a href="#" id="nav-features" onclick="showPage('features')">Features</a></li>
+      <li><a href="#" id="nav-pricing" onclick="showPage('pricing')">Pricing</a></li>
+      <li><a href="#" id="nav-about" onclick="showPage('about')">About</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="/auth.html" class="btn btn-ghost btn-sm">Log in</a>
+      <a href="/auth.html?mode=signup" class="btn btn-primary btn-sm">Get started</a>
+    </div>
+  </nav>
+
+  <!-- ==========================================
+       HOME VIEW
+       ========================================== -->
+  <div id="home-view" class="page-view">
+    <section class="section" style="padding: 6.5rem 0 4rem;">
+      <div class="container" style="text-align: center; max-width: 800px;">
+        <span class="badge badge-purple" style="margin-bottom: 1.5rem;">✦ AI-powered study companion</span>
+        <h1 style="font-size: 58px; font-weight: 800; line-height: 1.1; margin-bottom: 1.5rem;">Study smarter.<br>Not harder.</h1>
+        <p style="font-size: 18px; color: var(--text-secondary); max-width: 540px; margin: 0 auto 2.5rem; line-height: 1.65;">
+          Axis builds your perfect study plan, generates personalised notes, flashcards, and mind maps — all tailored to how you actually learn.
+        </p>
+        <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+          <a href="/auth.html?mode=signup" class="btn btn-primary btn-lg">Start for free →</a>
+          <a href="#" class="btn btn-ghost btn-lg" onclick="showPage('features')">Explore features</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visual feature strip -->
+    <section class="section-alt" style="padding: 4rem 0;">
+      <div class="container">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px;">
+          <div class="card card-hover">
+            <span style="font-size: 32px; display: block; margin-bottom: 12px;">🗓</span>
+            <h3 style="margin-bottom: 8px;">Smart timetables</h3>
+            <p style="font-size: 14px;">Builds and adapts your schedule around exams, subjects, and free time.</p>
+          </div>
+          <div class="card card-hover">
+            <span style="font-size: 32px; display: block; margin-bottom: 12px;">📝</span>
+            <h3 style="margin-bottom: 8px;">Adaptive study notes</h3>
+            <p style="font-size: 14px;">Generates notes weighted toward your weakness, filling critical knowledge gaps.</p>
+          </div>
+          <div class="card card-hover">
+            <span style="font-size: 32px; display: block; margin-bottom: 12px;">🗺</span>
+            <h3 style="margin-bottom: 8px;">Visual mind maps</h3>
+            <p style="font-size: 14px;">Renders topics as beautiful interactive connection maps to simplify complexity.</p>
+          </div>
+          <div class="card card-hover">
+            <span style="font-size: 32px; display: block; margin-bottom: 12px;">🤖</span>
+            <h3 style="margin-bottom: 8px;">Personal AI Tutor</h3>
+            <p style="font-size: 14px;">Chat 24/7 with an AI who relates concepts directly back to your syllabus.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Social proof / Testimonial -->
+    <section class="section">
+      <div class="container" style="text-align: center; max-width: 720px;">
+        <span style="color: var(--teal); font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: 0.1em; display: block; margin-bottom: 1rem;">TRUSTED BY STUDENTS</span>
+        <blockquote style="font-family: var(--font-display); font-size: 26px; font-weight: 600; line-height: 1.4; color: var(--text-primary); margin-bottom: 1.5rem;">
+          "I used to spend more time organizing my notes than actually reading them. Axis generated my syllabus timeline in seconds, and my Chemistry grades went from a C to an A-."
+        </blockquote>
+        <p style="font-weight: 600; color: var(--text-primary);">Vihaan Khattri</p>
+        <p style="font-size: 13px; color: var(--text-muted);">University Student</p>
+      </div>
+    </section>
+
+    <!-- Footer Promo CTA -->
+    <section class="section-alt" style="padding: 5rem 0; text-align: center;">
+      <div class="container">
+        <h2 style="font-size: 36px; margin-bottom: 1rem;">Ready to stop winging it?</h2>
+        <p style="margin-bottom: 2rem; max-width: 480px; margin-left: auto; margin-right: auto;">Join thousands of students who actually feel prepared before exam season starts.</p>
+        <a href="/auth.html?mode=signup" class="btn btn-primary btn-lg">Get Axis Free →</a>
+      </div>
+    </section>
+  </div>
+
+
+  <!-- ==========================================
+       FEATURES VIEW
+       ========================================== -->
+  <div id="features-view" class="page-view" style="display: none;">
+    <section class="section">
+      <div class="container">
+        <div class="section-title">
+          <span class="badge badge-teal">Features</span>
+          <h2 style="margin-top: 10px;">Everything you need to study effectively</h2>
+          <p>We built Axis around proven cognitive science techniques: active recall, spaced repetition, and visual hierarchy.</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; margin-top: 3rem;">
+          <div class="card card-hover">
+            <span class="badge badge-purple" style="margin-bottom: 12px;">Planning</span>
+            <h3 style="margin-bottom: 10px; font-size: 20px;">AI Timetable Builder</h3>
+            <p style="font-size: 14px; line-height: 1.6;">Input your subjects, exams, and free time. Gemini designs a realistic, balanced timetable that adapts to your learning pace and focuses more time on subjects with upcoming exam deadlines.</p>
+          </div>
+
+          <div class="card card-hover">
+            <span class="badge badge-teal" style="margin-bottom: 12px;">Notes</span>
+            <h3 style="margin-bottom: 10px; font-size: 20px;">Strength-Aware Study Notes</h3>
+            <p style="font-size: 14px; line-height: 1.6;">Self-rate your confidence. Axis weights note generation, creating deeper explanations, structured summaries, and solved examples for subjects where your confidence is low.</p>
+          </div>
+
+          <div class="card card-hover">
+            <span class="badge badge-amber" style="margin-bottom: 12px;">Recall</span>
+            <h3 style="margin-bottom: 10px; font-size: 20px;">Automated Flashcards</h3>
+            <p style="font-size: 14px; line-height: 1.6;">Paste text or pick a topic. Gemini instantly structures exactly 10 high-quality, conceptual study flashcards. Supports standard 3D flip animation for optimal recall training.</p>
+          </div>
+
+          <div class="card card-hover">
+            <span class="badge badge-coral" style="margin-bottom: 12px;">Visual</span>
+            <h3 style="margin-bottom: 10px; font-size: 20px;">Interactive Mind Maps</h3>
+            <p style="font-size: 14px; line-height: 1.6;">Visualise complex hierarchies in seconds. The AI mind map generator maps out branches and subtopics dynamically into an interactive SVG connection diagram.</p>
+          </div>
+
+          <div class="card card-hover">
+            <span class="badge badge-purple" style="margin-bottom: 12px;">Tutoring</span>
+            <h3 style="margin-bottom: 10px; font-size: 20px;">Axis Study Bot</h3>
+            <p style="font-size: 14px; line-height: 1.6;">A dedicated AI tutor that stays with you. The chatbot maintains context across your session, explaining complex concepts, answering queries, and saving the chat history for later review.</p>
+          </div>
+
+          <div class="card card-hover">
+            <span class="badge badge-teal" style="margin-bottom: 12px;">Insights</span>
+            <h3 style="margin-bottom: 10px; font-size: 20px;">Progress Tracking</h3>
+            <p style="font-size: 14px; line-height: 1.6;">Monitor which subjects you have covered, review past notes, replay card decks, and see how consistent your revision remains across different topics over time.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+
+  <!-- ==========================================
+       PRICING VIEW
+       ========================================== -->
+  <div id="pricing-view" class="page-view" style="display: none;">
+    <section class="section">
+      <div class="container">
+        <div class="section-title">
+          <span class="badge badge-amber">Pricing</span>
+          <h2 style="margin-top: 10px;">Simple, student-friendly pricing</h2>
+          <p>Start for free. Upgrade when you need unrestricted generation power. No credit card required.</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; max-width: 1000px; margin: 3rem auto 0;">
+          <!-- Free Plan -->
+          <div class="card card-hover" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <span style="font-size: 12px; font-weight: 600; color: var(--text-secondary); text-transform: uppercase;">Basic</span>
+              <h3 style="font-size: 22px; margin: 8px 0;">Free Plan</h3>
+              <div style="margin: 1.5rem 0;">
+                <span style="font-family: var(--font-display); font-size: 40px; font-weight: 800;">$0</span>
+                <span style="color: var(--text-secondary); font-size: 14px;">/ month</span>
+              </div>
+              <p style="font-size: 14px; margin-bottom: 1.5rem;">Perfect for casual study prep before class tests.</p>
+              <ul style="list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 13px;">
+                <li style="display: flex; align-items: center; gap: 8px;">✓ Weekly timetable builder</li>
+                <li style="display: flex; align-items: center; gap: 8px;">✓ 5 Notes generations/mo</li>
+                <li style="display: flex; align-items: center; gap: 8px;">✓ 5 Flashcard sets</li>
+                <li style="display: flex; align-items: center; gap: 8px;">✓ 3 Visual Mind Maps</li>
+                <li style="display: flex; align-items: center; gap: 8px;">✓ Axis Chat (10 msgs/day)</li>
+              </ul>
+            </div>
+            <a href="/auth.html?mode=signup" class="btn btn-ghost" style="margin-top: 2rem;">Get started</a>
+          </div>
+
+          <!-- Pro Plan -->
+          <div class="card" style="border: 2px solid var(--primary); background-color: var(--primary-light); display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-size: 11px; font-weight: 600; color: var(--primary); text-transform: uppercase; letter-spacing: 0.05em; background: #ffffff; padding: 2px 8px; border-radius: 99px;">Popular</span>
+              </div>
+              <h3 style="font-size: 22px; margin: 8px 0; color: var(--text-primary);">Pro Student</h3>
+              <div style="margin: 1.5rem 0;">
+                <span style="font-family: var(--font-display); font-size: 40px; font-weight: 800; color: var(--text-primary);">$7</span>
+                <span style="color: var(--text-secondary); font-size: 14px;">/ month</span>
+              </div>
+              <p style="font-size: 14px; margin-bottom: 1.5rem; color: var(--text-secondary);">Everything you need to excel in major high school or university courses.</p>
+              <ul style="list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--text-primary);">
+                <li style="display: flex; align-items: center; gap: 8px;">✓ <strong>Unlimited</strong> Study Notes</li>
+                <li style="display: flex; align-items: center; gap: 8px;">✓ <strong>Unlimited</strong> Flashcard sets</li>
+                <li style="display: flex; align-items: center; gap: 8px;">✓ <strong>Unlimited</strong> Mind Maps</li>
+                <li style="display: flex; align-items: center; gap: 8px;">✓ <strong>Unlimited</strong> AI Study Bot Chat</li>
+                <li style="display: flex; align-items: center; gap: 8px;">✓ Strength & weakness analyzer</li>
+              </ul>
+            </div>
+            <a href="/auth.html?mode=signup" class="btn btn-primary" style="margin-top: 2rem;">Upgrade to Pro</a>
+          </div>
+
+          <!-- Teams Plan -->
+          <div class="card card-hover" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <span style="font-size: 12px; font-weight: 600; color: var(--text-secondary); text-transform: uppercase;">Institutions</span>
+              <h3 style="font-size: 22px; margin: 8px 0;">Group Plan</h3>
+              <div style="margin: 1.5rem 0;">
+                <span style="font-family: var(--font-display); font-size: 40px; font-weight: 800;">$4</span>
+                <span style="color: var(--text-secondary); font-size: 14px;">/ student/mo</span>
+              </div>
+              <p style="font-size: 14px; margin-bottom: 1.5rem;">For tuition classes, schools, and study circles. Min 10 students.</p>
+              <ul style="list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 13px;">
+                <li style="display: flex; align-items: center; gap: 8px;">✓ Everything in Pro</li>
+                <li style="display: flex; align-items: center; gap: 8px;">✓ Teacher dashboard</li>
+                <li style="display: flex; align-items: center; gap: 8px;">✓ Class sharing & collaboration</li>
+                <li style="display: flex; align-items: center; gap: 8px;">✓ Admin controls & usage analytics</li>
+                <li style="display: flex; align-items: center; gap: 8px;">✓ Priority support</li>
+              </ul>
+            </div>
+            <button onclick="alert('Thank you for your interest! Institutional custom pricing queries can be sent to info@axisstudy.com')" class="btn btn-ghost" style="margin-top: 2rem;">Contact Sales</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+
+  <!-- ==========================================
+       ABOUT VIEW
+       ========================================== -->
+  <div id="about-view" class="page-view" style="display: none;">
+    <section class="section">
+      <div class="container" style="max-width: 900px;">
+        <div class="section-title" style="text-align: left;">
+          <span class="badge badge-coral">Our Mission</span>
+          <h2 style="margin-top: 10px; font-size: 42px;">Built for students,<br>by those who've been there.</h2>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 3rem; margin-top: 2.5rem; align-items: start;">
+          <div>
+            <p style="font-size: 16px; line-height: 1.8; margin-bottom: 1.5rem;">
+              Axis was born out of frustration. As students, we used generic planners that didn't know which concepts were our absolute weak points, and generic notes that couldn't dynamically adapt when an exam date was brought forward.
+            </p>
+            <p style="font-size: 16px; line-height: 1.8; margin-bottom: 1.5rem;">
+              We believed study plans shouldn't be passive lists. They should be active, responsive, and personalized. So we built Axis to act as a 24/7 personalized brain partner—helping students focus more, stress less, and feel fully prepared before they even flip open their first test sheet.
+            </p>
+            <p style="font-size: 16px; line-height: 1.8; margin-bottom: 1.5rem;">
+              No complex lingo, no over-engineered widgets. Just simple, beautiful study aids backed by state-of-the-art generative AI.
+            </p>
+            <a href="/auth.html?mode=signup" class="btn btn-primary btn-lg">Join us today</a>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr; gap: 16px;">
+            <div class="card" style="background-color: var(--bg-gray); padding: 1.5rem;">
+              <span style="font-family: var(--font-display); font-size: 42px; font-weight: 800; color: var(--primary);">10k+</span>
+              <p style="font-weight: 600; font-size: 14px; margin-top: 4px; color: var(--text-primary);">Active Students</p>
+              <p style="font-size: 12px;">Improving their score in 24 different countries.</p>
+            </div>
+            <div class="card" style="background-color: var(--bg-gray); padding: 1.5rem;">
+              <span style="font-family: var(--font-display); font-size: 42px; font-weight: 800; color: var(--teal);">4.8★</span>
+              <p style="font-weight: 600; font-size: 14px; margin-top: 4px; color: var(--text-primary);">Average Rating</p>
+              <p style="font-size: 12px;">Loved by high school and university scholars.</p>
+            </div>
+            <div class="card" style="background-color: var(--bg-gray); padding: 1.5rem;">
+              <span style="font-family: var(--font-display); font-size: 42px; font-weight: 800; color: var(--coral);">40%</span>
+              <p style="font-weight: 600; font-size: 14px; margin-top: 4px; color: var(--text-primary);">Grade Improvement</p>
+              <p style="font-size: 12px;">Average performance gain self-reported by Pro users.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+
+  <!-- ==========================================
+       SHARED FOOTER
+       ========================================== -->
+  <footer>
+    <div class="container">
+      <a href="#" class="logo-link" style="font-size: 20px; justify-content: center; margin-bottom: 1rem;" onclick="showPage('home')">ax<span>i</span>s</a>
+      <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 1rem;">© 2026 Axis. Designed for high performance learning.</p>
+      <div style="display: flex; gap: 20px; justify-content: center; font-size: 13px;">
+        <a href="#" style="color: var(--text-muted);">Privacy Policy</a>
+        <a href="#" style="color: var(--text-muted);">Terms of Service</a>
+        <a href="#" style="color: var(--text-muted);" onclick="alert('Contact us at: support@axisstudy.com')">Contact Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { checkConfig } from '/app.js';
+
+    // Show config banner if using mock fallback
+    const config = checkConfig();
+    if (!config.isConfigured) {
+      document.getElementById('config-banner').style.display = 'flex';
+    }
+
+    window.dismissBanner = function() {
+      document.getElementById('config-banner').style.display = 'none';
+    };
+
+    window.showPage = function(pageId) {
+      // Hide all views
+      document.querySelectorAll('.page-view').forEach(view => {
+        view.style.display = 'none';
+      });
+
+      // Show active view
+      const activeView = document.getElementById(`${pageId}-view`);
+      if (activeView) activeView.style.display = 'block';
+
+      // Update active nav links
+      document.querySelectorAll('.nav-links a').forEach(link => {
+        link.classList.remove('active');
+      });
+      const activeLink = document.getElementById(`nav-${pageId}`);
+      if (activeLink) activeLink.classList.add('active');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    // Parse path parameters for deep links
+    const params = new URLSearchParams(window.location.search);
+    const tab = params.get('tab');
+    if (tab && ['home', 'features', 'pricing', 'about'].includes(tab)) {
+      window.showPage(tab);
+    }
+  </script>
+</body>
+</html>
